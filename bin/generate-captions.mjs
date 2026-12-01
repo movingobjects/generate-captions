@@ -39,7 +39,7 @@ const FORMATS = new Set([
 ]);
 
 const DEFAULT_MODEL = process.env.GENERATE_CAPTIONS_MODEL
-  || path.join(homedir(), 'whisper-models', 'ggml-large-v3-turbo.bin');
+  || path.join(homedir(), '.local', 'share', 'whisper', 'models', 'ggml-large-v3-turbo.bin');
 
 const HELP = `generate-captions ${VERSION}
 Batch-generate captions for videos using ffmpeg + whisper.cpp.
@@ -49,7 +49,7 @@ Usage:
 
 Options:
   -m, --model <path>    Whisper model file
-                        (default: $GENERATE_CAPTIONS_MODEL or ~/whisper-models/ggml-large-v3-turbo.bin)
+                        (default: $GENERATE_CAPTIONS_MODEL or ~/.local/share/whisper/models/ggml-large-v3-turbo.bin)
   -l, --lang <code>     Language code, or "auto" (default: en)
   -p, --prompt <text>   Hint text with names/terms to improve spelling of proper nouns
   -o, --format <fmt>    Caption format: vtt, srt, or both (default: vtt)
